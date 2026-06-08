@@ -40,6 +40,7 @@ $no = 1;
 <html lang="en">
 <head>
 
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta charset="UTF-8">
 
     <title>Data Jadwal</title>
@@ -51,58 +52,46 @@ $no = 1;
     <link rel="stylesheet"
           href="../assets/css/style.css">
 
+  <style>
+/* KHUSUS HALAMAN JADWAL */
+
+.main{
+    margin-left:0 !important;
+    width:100% !important;
+    padding:100px 30px 30px !important;
+}
+
+.topbar{
+    left:0 !important;
+    width:100% !important;
+}
+</style>
+
 </head>
 <body>
-
-<div class="sidebar">
-
-    <h2>ADMIN BASE</h2>
-
-    <div class="menu">
-
-        <a href="dashboard.php">
-
-            <i class="fa-solid fa-house"></i>
-
-            <span>Dashboard</span>
-
-        </a>
-
-        <a href="jadwal.php">
-
-            <i class="fa-solid fa-calendar"></i>
-
-            <span>Jadwal</span>
-
-        </a>
-
-    </div>
-
-</div>
-
 <div class="main">
-
     <div class="topbar">
+ <a href="dashboard.php" class="home-btn">
+        <i class="fa-solid fa-house"></i>
+    </a>
 
         <h4>Data Jadwal</h4>
 
         <a href="tambah_jadwal.php"
-           class="btn-save text-decoration-none">
-
+           class="btn-save">
             + Tambah Jadwal
-
         </a>
 
     </div>
+<div class="card p-4 border-0 shadow-sm rounded-4">
 
-    <div class="card p-4 border-0 shadow-sm rounded-4">
+    <div class="table-responsive">
 
-        <table class="table table-hover">
+        <table class="table table-hover align-middle">
 
-            <thead>
+            <thead class="table-light">
 
                 <tr>
-
                     <th>No</th>
                     <th>Siswa</th>
                     <th>Instruktur</th>
@@ -110,7 +99,6 @@ $no = 1;
                     <th>Tanggal</th>
                     <th>Jam</th>
                     <th>Aksi</th>
-
                 </tr>
 
             </thead>
@@ -121,38 +109,47 @@ $no = 1;
 
                 <tr>
 
-                    <td><?= $no++; ?></td>
+                    <td data-label="No">
+                        <?= $no++; ?>
+                    </td>
 
-                    <td><?= $row['NAMA_SISWA']; ?></td>
+                    <td data-label="Siswa">
+                        <?= $row['NAMA_SISWA']; ?>
+                    </td>
 
-                    <td><?= $row['NAMA_INSTRUKTUR']; ?></td>
+                    <td data-label="Instruktur">
+                        <?= $row['NAMA_INSTRUKTUR']; ?>
+                    </td>
 
-                    <td><?= $row['INSTRUMENT']; ?></td>
+                    <td data-label="Instrument">
+                        <?= $row['INSTRUMENT']; ?>
+                    </td>
 
-                    <td><?= $row['TANGGAL']; ?></td>
+                    <td data-label="Tanggal">
+                        <?= $row['TANGGAL']; ?>
+                    </td>
 
-                    <td><?= $row['JAM']; ?></td>
+                    <td data-label="Jam">
+                        <?= $row['JAM']; ?>
+                    </td>
 
-                    <td>
+                    <td data-label="">
 
-                        <td>
+                        <div class="btn-action">
 
-    <a href="edit_jadwal.php?id=<?= $row['ID_JADWAL']; ?>"
-       class="btn btn-warning btn-sm">
+                            <a href="edit_jadwal.php?id=<?= $row['ID_JADWAL']; ?>"
+                               class="btn btn-warning btn-sm">
+                               Edit
+                            </a>
 
-        Edit
+                            <a href="hapus_jadwal.php?id=<?= $row['ID_JADWAL']; ?>"
+                               class="btn btn-danger btn-sm"
+                               onclick="return confirm('Yakin ingin menghapus jadwal ini?')">
+                               Hapus
+                            </a>
 
-    </a>
+                        </div>
 
-    <a href="hapus_jadwal.php?id=<?= $row['ID_JADWAL']; ?>"
-       class="btn btn-danger btn-sm"
-       onclick="return confirm('Yakin ingin menghapus jadwal ini?')">
-
-        Hapus
-
-    </a>
-
-</td>
                     </td>
 
                 </tr>
@@ -166,6 +163,3 @@ $no = 1;
     </div>
 
 </div>
-
-</body>
-</html>

@@ -43,44 +43,33 @@ $no = 1;
     <!-- CSS -->
     <link rel="stylesheet"
           href="../assets/css/style.css">
+  <style>
+
+.main{
+    margin-left:0 !important;
+    width:100% !important;
+    padding:100px 30px 30px !important;
+}
+
+.topbar{
+    left:0 !important;
+    width:100% !important;
+}
+</style>
 
 </head>
 <body>
 
-<div class="sidebar">
-
-    <h2>ADMIN BASE</h2>
-
-    <div class="menu">
-
-        <a href="dashboard.php">
-
-            <i class="fa-solid fa-house"></i>
-
-            Dashboard
-
-        </a>
-
-        <a href="siswa.php">
-
-            <i class="fa-solid fa-users"></i>
-
-            Data Siswa
-
-        </a>
-
-    </div>
-
-</div>
-
 <div class="main">
 
     <div class="topbar">
-
+ <a href="dashboard.php" class="home-btn">
+        <i class="fa-solid fa-house"></i>
+    </a>
         <h4>Data Siswa</h4>
 
         <a href="tambah_siswa.php"
-           class="btn-save text-decoration-none">
+           class="btn-save">
 
            + Tambah Siswa
 

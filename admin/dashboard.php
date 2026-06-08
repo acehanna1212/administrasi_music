@@ -110,6 +110,13 @@ $total_pembayaran = $d_pembayaran['TOTAL'];
 </head>
 <body>
 
+<button id="menuToggle" class="menu-toggle">
+    <i class="fa-solid fa-house"></i>
+</button>
+
+<!-- OVERLAY MOBILE -->
+<div id="overlay" class="sidebar-overlay"></div>
+
 <!-- SIDEBAR -->
 <div class="sidebar">
 
@@ -126,7 +133,7 @@ $total_pembayaran = $d_pembayaran['TOTAL'];
             <i class="fa fa-user-tie"></i>
             Instruktur
         </a>
-        
+
         <a href="jadwal.php">
             <i class="fa fa-calendar"></i>
             Jadwal
@@ -138,88 +145,64 @@ $total_pembayaran = $d_pembayaran['TOTAL'];
         </a>
 
         <a href="../auth/logout.php">
-        <i class="fa fa-wallet"></i>
-        Logout
+            <i class="fa fa-right-from-bracket"></i>
+            Logout
         </a>
 
-</div>
+    </div>
 
 </div>
 
-<!-- MAIN -->
+<!-- MAIN CONTENT -->
 <div class="main">
 
-    <!-- TOPBAR -->
-    <div class="topbar">
+    <div class="container-fluid">
 
-        <h4>
-            WELCOME 
-        </h4>
+        <!-- TOPBAR -->
+        <div class="topbar">
 
-        <div class="profile">
+            <h4>WELCOME</h4>
+            
 
-            <img src="../assets/images/logo.jpg"
-                 alt="profile">
-
-        </div>
-
-    </div>
-
-    <!-- CARD -->
-    <div class="row g-4">
-
-        <div class="col-md-3">
-
-            <div class="card-box bg-blue">
-
-                <i class="fa fa-users"></i>
-
-                <h2><?= $total_siswa; ?></h2>
-
-                <p>Total Siswa</p>
-
+            <div class="profile">
+                <img src="../assets/images/logo.jpg" alt="profile">
             </div>
 
         </div>
 
-        <div class="col-md-3">
+        <!-- CARD DASHBOARD -->
+        <div class="row">
 
-            <div class="card-box bg-green">
-
-                <i class="fa fa-user-tie"></i>
-
-                <h2><?= $total_instruktur; ?></h2>
-
-                <p>Total Instruktur</p>
-
+            <div class="col-12 col-sm-6 col-lg-3">
+                <div class="card-box bg-blue">
+                    <i class="fa fa-users"></i>
+                    <h2><?= $total_siswa; ?></h2>
+                    <p>Total Siswa</p>
+                </div>
             </div>
 
-        </div>
-
-        <div class="col-md-3">
-
-            <div class="card-box bg-orange">
-
-                <i class="fa fa-calendar"></i>
-
-                <h2><?= $total_jadwal; ?></h2>
-
-                <p>Jadwal Hari Ini</p>
-
+            <div class="col-12 col-sm-6 col-lg-3">
+                <div class="card-box bg-green">
+                    <i class="fa fa-user-tie"></i>
+                    <h2><?= $total_instruktur; ?></h2>
+                    <p>Total Instruktur</p>
+                </div>
             </div>
 
-        </div>
+            <div class="col-12 col-sm-6 col-lg-3">
+                <div class="card-box bg-orange">
+                    <i class="fa fa-calendar"></i>
+                    <h2><?= $total_jadwal; ?></h2>
+                    <p>Total Jadwal</p>
+                </div>
+            </div>
 
-        <div class="col-md-3">
-
-            <div class="card-box bg-red">
-
-                <i class="fa fa-wallet"></i>
-
-                <h2><?= $total_pembayaran; ?></h2>
-
-                <p>Pembayaran</p>
-
+            <div class="col-12 col-sm-6 col-lg-3">
+                <div class="card-box bg-red">
+                    <i class="fa fa-wallet"></i>
+                    <h2><?= $total_pembayaran; ?></h2>
+                    <p>Total Pembayaran</p>
+                </div>
             </div>
 
         </div>
@@ -227,6 +210,29 @@ $total_pembayaran = $d_pembayaran['TOTAL'];
     </div>
 
 </div>
+
+<!-- SCRIPT MOBILE MENU -->
+<script>
+
+const toggle = document.getElementById('menuToggle');
+const sidebar = document.querySelector('.sidebar');
+const overlay = document.getElementById('overlay');
+
+toggle.addEventListener('click', () => {
+
+    sidebar.classList.toggle('active');
+    overlay.classList.toggle('active');
+
+});
+
+overlay.addEventListener('click', () => {
+
+    sidebar.classList.remove('active');
+    overlay.classList.remove('active');
+
+});
+
+</script>
 
 </body>
 </html>

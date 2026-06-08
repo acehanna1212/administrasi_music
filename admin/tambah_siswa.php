@@ -44,10 +44,7 @@ if(isset($_POST['simpan'])){
 
 </head>
 <body class="bg-light">
-
-<div class="container mt-5">
-
-    <div class="card p-4 border-0 shadow rounded-4">
+    <div class="form-container">
 
         <h3 class="mb-4">Tambah Siswa</h3>
 

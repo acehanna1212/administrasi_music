@@ -38,6 +38,8 @@ $no = 1;
 <head>
 
     <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
 
     <title>Data Pembayaran</title>
 
@@ -49,44 +51,32 @@ $no = 1;
     <link rel="stylesheet"
           href="../assets/css/style.css">
 
+            <style>
+
+.main{
+    margin-left:0 !important;
+    width:100% !important;
+    padding:100px 30px 30px !important;
+}
+
+.topbar{
+    left:0 !important;
+    width:100% !important;
+}
+</style>
 </head>
 <body>
-
-<div class="sidebar">
-
-    <h2>ADMIN BASE</h2>
-
-    <div class="menu">
-
-        <a href="dashboard.php">
-
-    <i class="fa-solid fa-house"></i>
-
-    <span>Dashboard</span>
-
-</a>
-
-<a href="pembayaran.php">
-
-    <i class="fa-solid fa-wallet"></i>
-
-    <span>Pembayaran</span>
-
-</a>
-
-    </div>
-
-</div>
-
 
 <div class="main">
 
     <div class="topbar">
-
+ <a href="dashboard.php" class="home-btn">
+        <i class="fa-solid fa-house"></i>
+    </a>
         <h4>Data Pembayaran</h4>
 
         <a href="tambah_pembayaran.php"
-           class="btn-save text-decoration-none">
+           class="btn-save">
 
             + Tambah Pembayaran
 

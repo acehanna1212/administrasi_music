@@ -133,6 +133,31 @@ body {
 }
 
 
+.home-btn{
+
+    width:45px;
+    height:45px;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    border-radius:12px;
+
+    background:#111827;
+    color:white;
+
+    text-decoration:none;
+
+    transition:.3s;
+}
+
+.home-btn:hover{
+
+    background:#374151;
+    color:white;
+}
+
 /* UNTUK BAGIAN ABOUT US */
 .about-section{
 
@@ -270,48 +295,51 @@ body{
 /* BAGIAN MAIN */
 
 .main{
-
     margin-left:260px;
-    padding:30px;
+    padding:110px 30px 30px;
+}
+
+.main .card{
+    margin-top:20px;
 }
 
 /* BAGIAN BAR ATAS DASHBOARD */
-
 .topbar{
+    background:rgb(255,181,181);
 
-    background:rgb(255, 181, 181);
+    position:fixed;
+    top:0;
+    left:260px;
 
-    padding:20px;
-
-    border-radius:20px;
+    width:calc(100% - 260px);
+    height:80px;
 
     display:flex;
-    justify-content:space-between;
+    justify-content:center;
     align-items:center;
 
-    box-shadow:0 5px 20px rgba(0,0,0,0.05);
+    padding:0 25px;
 
-    margin-bottom:30px;
+    box-shadow:0 5px 20px rgba(0,0,0,.05);
+
+    z-index:1000;
 }
 
 .topbar h4{
-
     margin:0;
-    font-weight:600;
+    font-size:24px;
+    font-weight:700;
 }
 
-.profile img{
+.profile {
+    position:absolute;
+    right:20px;
+}
 
-    width:120px;
-    height:auto;
-
-    border-radius:80%;
-    object-fit:cover;
-
-    width:120px;
-    height:auto;
-
-    border:3px solid white;
+.profile img {
+    width:60px;
+    height:60px;
+    border-radius:50%;
 }
 
 /* BAGIAN CARD BOX DIBAWAH BAR */
@@ -325,6 +353,8 @@ body{
     color:rgb(255, 255, 255);
 
     box-shadow:0 10px 25px rgba(0,0,0,0.08);
+
+    margin-bottom:25px;
 }
 
 .bg-blue{
@@ -349,7 +379,7 @@ body{
     margin-bottom:15px;
 }
 
-.card-box h3{
+.card-box h2{
 
     font-size:32px;
     font-weight:700;
@@ -360,52 +390,42 @@ body{
 }
 
 /* BAGIAN ISI DARI TIAP SIDE */
-
-.form-container{
-
-    max-width:700px;
-    margin:auto;
-
-    background:rgba(255,255,255,0.9);
-
-    padding:40px;
-
-    border-radius:25px;
-
-    box-shadow:0 15px 35px rgba(0,0,0,0.08);
-
-    backdrop-filter:blur(10px);
+.form-wrapper{
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    padding:20px;
 }
 
+.form-container{
+    width: 100%;
+    max-width: 500px;
+    margin: 50px auto;
+    padding: 20px;
+    justify-content: center;
+    background: white;
+    border-radius: 12px;
+}
 .form-title{
-
-    font-size:32px;
-    font-weight:700;
-
-    margin-bottom:30px;
-
-    color:#111827;
+    font-size:24px !important;
 }
 
 .form-label{
-
+    font-size:17px;
     font-weight:600;
     color:#374151;
 
     margin-bottom:8px;
 }
-
 .form-control{
+    height:55px;
+    font-size:16px;
+    justify-content: center;
+}
 
-    border:none !important;
-
-    padding:14px 18px;
-
-    border-radius:14px;
-
-    background:#f3f4f6;
-
-    transition:0.3s;
+textarea.form-control{
+    min-height:140px;
 }
 
 .form-control:focus{
@@ -433,7 +453,7 @@ body{
 
     color:white;
 
-    font-weight:600;
+    font-weight:500;
 
     transition:0.3s;
 }
@@ -686,18 +706,20 @@ input[type="time"]{
 
     .table td::before{
 
-        position:absolute;
+    content:attr(data-label);
 
-        left:15px;
+    position:absolute;
 
-        width:45%;
+    left:15px;
 
-        font-weight:700;
+    width:45%;
 
-        text-align:left;
+    font-weight:700;
 
-        color:#374151;
-    }
+    text-align:left;
+
+    color:#374151;
+}
 }
 
 /* =========================
@@ -805,6 +827,7 @@ textarea.form-control{
 }
 
 
+
 /*JADWAL*/
 .btn-jadwal{
 
@@ -835,4 +858,241 @@ textarea.form-control{
     background:#1d4ed8;
     color:white;
 
+}
+
+/* ====================================
+   MOBILE DASHBOARD FIX
+==================================== */
+
+.menu-toggle{
+    display:none;
+}
+
+.sidebar-overlay{
+    display:none;
+}
+
+/* MOBILE */
+@media (max-width:768px){
+
+    html,
+    body{
+        overflow-x:hidden;
+    }
+
+.form-container{
+        width:95%;
+        max-width:95%;
+        margin:20px auto;
+        padding:20px;
+    }
+
+    .form-control{
+        height:55px;
+        font-size:16px;
+    }
+
+    textarea.form-control{
+        min-height:120px;
+    }
+
+    /* BUTTON HOME */
+    .menu-toggle{
+        display:flex;
+        align-items:center;
+        justify-content:center;
+
+        position:fixed;
+        top:10px;
+        left:10px;
+
+        width:45px;
+        height:45px;
+
+        background:#111827;
+        color:white;
+
+        border:none;
+        border-radius:12px;
+
+        z-index:1001;
+        cursor:pointer;
+    }
+
+    /* SIDEBAR */
+    .sidebar{
+        left:-260px;
+        transition:0.3s ease;
+        z-index:1000;
+    }
+
+    .sidebar.active{
+        left:0;
+    }
+
+    /* OVERLAY */
+    .sidebar-overlay.active{
+        display:block;
+        position:fixed;
+        top:0;
+        left:0;
+
+        width:100%;
+        height:100%;
+
+        background:rgba(0,0,0,.5);
+        z-index:999;
+    }
+
+    /* MAIN */
+    .main{
+    margin-left:0;
+    padding-top:85px;
+}
+    /* TOPBAR */
+     .topbar{
+    left:0;
+    width:100%;
+    height:65px;
+    padding:0 15px;
+}
+
+.topbar h4{
+    font-size:18px;
+}
+
+.profile img{
+    width:45px;
+    height:45px;
+}
+
+    /* CARD */
+    .card-box{
+    padding:15px;
+    text-align:center;
+}
+
+.card-box i{
+    font-size:22px;
+}
+
+.card-box h2{
+    font-size:24px;
+}
+
+.card-box p{
+    font-size:12px;
+}
+
+    /* FORM */
+    .form-container{
+        width:100%;
+        padding:20px !important;
+    }
+
+    .form-title{
+        font-size:24px !important;
+    }
+
+    /* TABLE */
+    .table{
+        font-size:13px;
+    }
+
+    /* BOOTSTRAP FIX */
+    .container-fluid{
+        padding-left:0 !important;
+        padding-right:0 !important;
+    }
+
+    .row{
+        margin-left:0 !important;
+        margin-right:0 !important;
+    }
+}
+
+/* ====================================
+   TOPBAR KHUSUS DATA SISWA
+==================================== */
+
+.topbar-siswa{
+
+    height:80px;
+    background:rgb(255,181,181);
+
+    border-radius:20px;
+
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+
+    padding:0 25px;
+
+    margin-bottom:20px;
+}
+
+.left-topbar{
+
+    display:flex;
+    align-items:center;
+    gap:12px;
+}
+
+.left-topbar h4{
+
+    margin:0;
+    font-size:24px;
+    font-weight:700;
+    color:#111827;
+}
+
+.btn-tambah{
+
+    background:#0f1f66;
+    color:white;
+
+    padding:10px 18px;
+
+    border-radius:14px;
+
+    text-decoration:none;
+    font-weight:600;
+
+    white-space:nowrap;
+}
+
+.btn-tambah:hover{
+
+    color:white;
+}
+
+@media(max-width:768px){
+
+    .topbar-siswa{
+
+        height:70px;
+        padding:0 12px;
+    }
+
+    .left-topbar{
+
+        gap:8px;
+    }
+
+    .left-topbar h4{
+
+        font-size:18px;
+    }
+
+    .btn-tambah{
+
+        padding:8px 12px;
+        font-size:12px;
+    }
+
+    .home-btn{
+
+        width:38px;
+        height:38px;
+    }
 }

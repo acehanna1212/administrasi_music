@@ -54,38 +54,33 @@ $no = 1;
     <link rel="stylesheet"
           href="../assets/css/style.css">
 
+  <style>
+
+.main{
+    margin-left:0 !important;
+    width:100% !important;
+    padding:100px 30px 30px !important;
+}
+
+.topbar{
+    left:0 !important;
+    width:100% !important;
+}
+</style>
+
 </head>
 <body>
 
-<div class="sidebar">
-
-    <h2>ADMIN BASE</h2>
-
-    <div class="menu">
-
-        <a href="dashboard.php">
-            <i class="fa fa-home"></i>
-            Dashboard
-        </a>
-
-        <a href="instruktur.php">
-            <i class="fa fa-user-tie"></i>
-            Instruktur
-        </a>
-
-    </div>
-
-</div>
-
 <div class="main">
+<div class="topbar">
 
-    <!-- TOPBAR -->
-    <div class="topbar">
-
+    <a href="dashboard.php" class="home-btn">
+        <i class="fa-solid fa-house"></i>
+    </a>
         <h4>Data Instruktur</h4>
 
         <a href="tambah_instruktur.php"
-           class="btn-save text-decoration-none">
+           class="btn-save">
 
             + Tambah Instruktur
 
@@ -118,38 +113,42 @@ $no = 1;
 
                 <tr>
 
-                    <td><?= $no++; ?></td>
+                    <td data-label="No">
+                    <?= $no++; ?>
+                    </td>
 
-                    <td><?= $row['NAMA']; ?></td>
+                    <td data-label="Nama">
+                        <?= $row['NAMA']; ?>
+                    </td>
 
-                    <td>
-
+                    <td data-label="Instrument">
                         <?= isset($row['INSTRUMENT'])
                             ? $row['INSTRUMENT']
                             : '-'; ?>
-
                     </td>
 
-                    <td><?= $row['NO_HP']; ?></td>
-
-                    <td>
-
-                        <a href="edit_instruktur.php?id=<?= $row['ID_INSTRUKTUR']; ?>"
-                           class="btn btn-warning btn-sm">
-
-                            Edit
-
-                        </a>
-
-                        <a href="hapus_instruktur.php?id=<?= $row['ID_INSTRUKTUR']; ?>"
-                           class="btn btn-danger btn-sm"
-                           onclick="return confirm('Yakin ingin menghapus data?')">
-
-                            Hapus
-
-                        </a>
-
+                    <td data-label="No HP">
+                        <?= $row['NO_HP']; ?>
                     </td>
+
+<td data-label="">
+
+    <div class="btn-action">
+
+        <a href="edit_instruktur.php?id=<?= $row['ID_INSTRUKTUR']; ?>"
+           class="btn btn-warning btn-sm">
+           Edit
+        </a>
+
+        <a href="hapus_instruktur.php?id=<?= $row['ID_INSTRUKTUR']; ?>"
+           class="btn btn-danger btn-sm"
+           onclick="return confirm('Yakin ingin menghapus data?')">
+           Hapus
+        </a>
+
+    </div>
+
+</td>
 
                 </tr>
 
